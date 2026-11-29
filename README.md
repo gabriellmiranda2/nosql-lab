@@ -38,6 +38,18 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+> **Linux (Ubuntu/Debian):** use `python3` no lugar de `python` em todos os
+> comandos deste README. Use o ambiente virtual (`.venv`): em distribuições
+> recentes, o `pip install` fora dele falha com o erro
+> `externally-managed-environment`. Se faltar o Python, o venv ou o git:
+>
+> ```bash
+> sudo apt install -y git python3 python3-venv python3-pip
+> ```
+>
+> Ao abrir um novo terminal, entre na pasta e reative o ambiente com
+> `source .venv/bin/activate` antes de rodar o projeto.
+
 ### 2. Configurar a conexão
 
 Copie `.env.example` para `.env` e preencha (ou exporte as variáveis no shell):
@@ -56,6 +68,28 @@ cp .env.example .env
   *Connect → Drivers*.
 * **Local com Docker:** `docker compose up -d` sobe um MongoDB em
   `localhost:27017` (é o valor padrão; nem precisa de `.env`).
+
+#### Docker no Linux (Ubuntu/Debian)
+
+Se `docker compose up -d` responder `unknown shorthand flag: 'd' in -d`, o
+plugin *compose* não está instalado. Se responder `permission denied`, o seu
+usuário não tem acesso ao Docker. Nos dois casos:
+
+```bash
+sudo apt install -y docker.io docker-compose-v2
+sudo docker compose up -d
+```
+
+Para usar o Docker sem `sudo`, adicione seu usuário ao grupo `docker` e abra
+uma nova sessão (ou reinicie):
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+Para conferir se o MongoDB está rodando: `sudo docker ps` deve listar o
+contêiner `aprendamais-mongo`. Para parar: `sudo docker compose down` (os
+dados ficam salvos no volume `mongo_dados`).
 
 ### 3. Criar as coleções e demonstrar a validação
 
