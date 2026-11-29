@@ -1,0 +1,3 @@
+pymongo>=4.6
+Faker>=24.0
+python-dotenv>=1.0
